@@ -1,110 +1,104 @@
-
+from flask import Flask, request, render_template_string
 import pandas as pd
-import matplotlib.pyplot as plt
-
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
-from sklearn.impute import SimpleImputer
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-
 import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
 
-# 1. Load Dataset
+app = Flask(__name__)
+
+# Load training dataset
 df = pd.read_csv("train.csv")
 
-print("----- DATASET INFORMATION -----")
-print("Total Rows:", df.shape[0])
-print("Total Columns:", df.shape[1])
+# Select numerical columns
+data = df.select_dtypes(include=[np.number])
 
-print("\nFirst 5 Rows:")
-print(df.head())
+# Remove rows where target is missing
+data = data.dropna(subset=["SalePrice"])
 
-# 2. Check Missing Values
-print("\n----- MISSING VALUES -----")
-print(df.isnull().sum().sort_values(ascending=False).head(15))
+X = data.drop(columns=["SalePrice"])
+y = data["SalePrice"]
 
-# 3. Separate Input Features and Output Label
-# Remove Id because it is only an identification number
-X = df.drop(["SalePrice", "Id"], axis=1)
-y = df["SalePrice"]
+# Handle missing values
+imputer = SimpleImputer(strategy="median")
+X = pd.DataFrame(imputer.fit_transform(X), columns=X.columns)
 
-print("\nInput Features Shape:", X.shape)
-print("Output Label Shape:", y.shape)
+# Train Linear Regression model
+model = LinearRegression()
+model.fit(X, y)
 
-# Identify numerical and categorical columns
-numeric_features = X.select_dtypes(include=["number"]).columns
-categorical_features = X.select_dtypes(exclude=["number"]).columns
+@app.route("/", methods=["GET", "POST"])
+def home():
+    prediction = None
+    error = None
 
-# 4. Handle Missing Values and Convert Categorical Data
-numeric_transformer = Pipeline(steps=[
-    ("imputer", SimpleImputer(strategy="median"))
-])
+    if request.method == "POST":
+        try:
+            values = [float(request.form[col]) for col in X.columns]
+            input_data = pd.DataFrame([values], columns=X.columns)
+            prediction = round(float(model.predict(input_data)[0]), 2)
+        except Exception:
+            error = "Please enter valid numerical values."
 
-categorical_transformer = Pipeline(steps=[
-    ("imputer", SimpleImputer(strategy="most_frequent")),
-    ("encoder", OneHotEncoder(handle_unknown="ignore"))
-])
+    fields = X.columns.tolist()
 
-preprocessor = ColumnTransformer(transformers=[
-    ("num", numeric_transformer, numeric_features),
-    ("cat", categorical_transformer, categorical_features)
-])
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>House Price Prediction</title>
+        <style>
+            body {
+                font-family: Arial;
+                background: #f2f5f9;
+                margin: 30px;
+            }
+            .container {
+                max-width: 650px;
+                margin: auto;
+                background: white;
+                padding: 25px;
+                border-radius: 12px;
+            }
+            input {
+                width: 95%;
+                padding: 10px;
+                margin: 8px 0 15px;
+            }
+            button {
+                background: #243b55;
+                color: white;
+                padding: 12px 20px;
+                border: none;
+                cursor: pointer;
+            }
+            .result { color: green; font-size: 22px; }
+        </style>
+    </head>
+    <body>
+    <div class="container">
+        <h1>House Price Prediction</h1>
+        <p>Using Linear Regression Machine Learning</p>
 
-# 5. Split Dataset into Training and Testing Sets
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
+        <form method="POST">
+            {% for col in fields %}
+                <label>{{ col }}</label>
+                <input type="number" step="any" name="{{ col }}" required>
+            {% endfor %}
+            <button type="submit">Predict House Price</button>
+        </form>
 
-print("\nTraining Data:", X_train.shape)
-print("Testing Data:", X_test.shape)
+        {% if prediction is not none %}
+            <h2 class="result">Predicted House Price: ${{ prediction }}</h2>
+        {% endif %}
 
-# 6. Train Linear Regression Model
-model = Pipeline(steps=[
-    ("preprocessor", preprocessor),
-    ("regressor", LinearRegression())
-])
+        {% if error %}
+            <p style="color:red">{{ error }}</p>
+        {% endif %}
+    </div>
+    </body>
+    </html>
+    """, fields=fields, prediction=prediction, error=error)
 
-model.fit(X_train, y_train)
-
-print("\nLinear Regression Model Trained Successfully!")
-
-# 7. Make Predictions
-y_pred = model.predict(X_test)
-
-print("\n----- ACTUAL VS PREDICTED PRICES -----")
-
-results = pd.DataFrame({
-    "Actual Price": y_test.values[:10],
-    "Predicted Price": y_pred[:10]
-})
-
-print(results.round(2))
-
-# 8. Evaluate Model
-mae = mean_absolute_error(y_test, y_pred)
-mse = mean_squared_error(y_test, y_pred)
-rmse = np.sqrt(mse)
-r2 = r2_score(y_test, y_pred)
-
-print("\n----- MODEL EVALUATION -----")
-print("Mean Absolute Error:", round(mae, 2))
-print("Mean Squared Error:", round(mse, 2))
-print("Root Mean Squared Error:", round(rmse, 2))
-print("R2 Score:", round(r2, 4))
-
-# 9. Generate Graph
-plt.figure(figsize=(7, 5))
-plt.scatter(y_test, y_pred, alpha=0.6)
-plt.xlabel("Actual House Prices")
-plt.ylabel("Predicted House Prices")
-plt.title("Actual vs Predicted House Prices")
-plt.savefig("house_price_prediction.png")
-plt.show()
-
-# 10. Save Predictions
-results.to_csv("predictions.csv", index=False)
-
-print("\nHouse Price Prediction Project Completed!")
+if __name__ == "__main__":
+    app.run(debug=True)
