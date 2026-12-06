@@ -1,0 +1,5 @@
+Flask
+Pandas
+numpy
+scikit-learn
+gunicorn
