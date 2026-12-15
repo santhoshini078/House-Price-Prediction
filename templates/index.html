@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #26354d;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #244b80;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718096;
+        }
+
+        .note {
+            background: #edf4ff;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            color: #315b91;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd4df;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #547fc0;
+            border-color: #547fc0;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button, .reset {
+            display: inline-block;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        button {
+            background: #315c9c;
+            color: white;
+        }
+
+        .reset {
+            background: #e8edf4;
+            color: #26354d;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 22px;
+            background: #eaf5ee;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .price {
+            color: #187744;
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ffecec;
+            color: #b42318;
+            border-radius: 8px;
+        }
+
+        .metrics {
+            margin-top: 25px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                margin: 15px;
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>House Price Prediction</h1>
+        <p class="subtitle">
+            Predict house prices using Machine Learning
+        </p>
+    </header>
+
+    <div class="note">
+        <strong>Note:</strong> All fields are optional.
+        Enter the details you know and leave the remaining fields empty.
+    </div>
+
+    <form method="POST">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Area (sq. ft.)</label>
+                <input type="number" name="area" min="1"
+                       placeholder="Enter house area">
+            </div>
+
+            <div class="field">
+                <label>Bedrooms</label>
+                <input type="number" name="bedrooms" min="0"
+                       placeholder="Number of bedrooms">
+            </div>
+
+            <div class="field">
+                <label>Bathrooms</label>
+                <input type="number" name="bathrooms" min="0"
+                       placeholder="Number of bathrooms">
+            </div>
+
+            <div class="field">
+                <label>Stories</label>
+                <input type="number" name="stories" min="0"
+                       placeholder="Number of floors">
+            </div>
+
+            <div class="field">
+                <label>Main Road</label>
+                <select name="mainroad">
+                    <option value="">Select (Optional)</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Guest Room</label>
+                <select name="guestroom">
+                    <option value="">Select (Optional)</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Basement</label>
+                <select name="basement">
+                    <option value="">Select (Optional)</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Hot Water Heating</label>
+                <select name="hotwaterheating">
+                    <option value="">Select (Optional)</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Air Conditioning</label>
+                <select name="airconditioning">
+                    <option value="">Select (Optional)</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Parking Spaces</label>
+                <input type="number" name="parking" min="0"
+                       placeholder="Number of parking spaces">
+            </div>
+
+            <div class="field">
+                <label>Preferred Area</label>
+                <select name="prefarea">
+                    <option value="">Select (Optional)</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Furnishing Status</label>
+                <select name="furnishingstatus">
+                    <option value="">Select (Optional)</option>
+                    <option value="furnished">Furnished</option>
+                    <option value="semi-furnished">Semi-Furnished</option>
+                    <option value="unfurnished">Unfurnished</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button type="submit">Predict House Price</button>
+            <a href="/" class="reset">Reset</a>
+        </div>
+
+    </form>
+
+    {% if prediction is not none %}
+    <div class="result">
+        <h2>Predicted House Price</h2>
+        <div class="price">₹ {{ "{:,.2f}".format(prediction) }}</div>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div class="metrics">
+        Linear Regression Model |
+        R² Score: {{ r2 }}
+    </div>
+
+</div>
+
+</body>
+</html>

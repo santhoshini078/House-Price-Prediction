@@ -1,5 +1,5 @@
 Flask
-Pandas
+pandas
 numpy
 scikit-learn
 gunicorn
