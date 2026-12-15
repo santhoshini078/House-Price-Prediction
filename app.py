@@ -32,70 +32,18 @@ numeric_transformer = Pipeline(steps=[
     ("imputer", SimpleImputer(strategy="median"))
 ])
 
-    fields = X.columns.tolist()
+categorical_transformer = Pipeline(steps=[
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("onehot", OneHotEncoder(handle_unknown="ignore"))
+])
 
-    return render_template_string("""
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <title>House Price Prediction</title>
-        <style>
-            body {
-                font-family: Arial;
-                background: #f2f5f9;
-                margin: 30px;
-            }
-            .container {
-                max-width: 650px;
-                margin: auto;
-                background: white;
-                padding: 25px;
-                border-radius: 12px;
-            }
-            input {
-                width: 95%;
-                padding: 10px;
-                margin: 8px 0 15px;
-            }
-            button {
-                background: #243b55;
-                color: white;
-                padding: 12px 20px;
-                border: none;
-                cursor: pointer;
-            }
-            .result { color: green; font-size: 22px; }
-        </style>
-    </head>
-    <body>
-    <div class="container">
-        <h1>House Price Prediction</h1>
-        <p>Using Linear Regression Machine Learning</p>
+preprocessor = ColumnTransformer(
+    transformers=[
+        ("num", numeric_transformer, numeric_features),
+        ("cat", categorical_transformer, categorical_features)
+    ]
+)
 
-<<<<<<< HEAD
-        <form method="POST">
-            {% for col in fields %}
-                <label>{{ col }}</label>
-                <input type="number" step="any" name="{{ col }}" required>
-            {% endfor %}
-            <button type="submit">Predict House Price</button>
-        </form>
-
-        {% if prediction is not none %}
-            <h2 class="result">Predicted House Price: ${{ prediction }}</h2>
-        {% endif %}
-
-        {% if error %}
-            <p style="color:red">{{ error }}</p>
-        {% endif %}
-    </div>
-    </body>
-    </html>
-    """, fields=fields, prediction=prediction, error=error)
-
-if __name__ == "__main__":
-    app.run(debug=True)
-=======
 # 4. Train Linear Regression Model
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
@@ -161,4 +109,3 @@ def home():
 
 if __name__ == "__main__":
     app.run(debug=False)
->>>>>>> 5d8cc51 (Update house price prediction with new Housing dataset and web interface)
