@@ -4,12 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>House Price Prediction</title>
+    <title>Indian House Price Prediction</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -19,7 +17,7 @@
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 1050px;
             margin: 35px auto;
             padding: 35px;
             background: white;
@@ -32,14 +30,9 @@
             margin-bottom: 30px;
         }
 
-        h1 {
-            color: #244b80;
-            margin-bottom: 10px;
-        }
+        h1 { color: #244b80; }
 
-        .subtitle {
-            color: #718096;
-        }
+        .subtitle { color: #718096; }
 
         .note {
             background: #edf4ff;
@@ -137,9 +130,7 @@
                 padding: 22px;
             }
 
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
+            .form-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -149,15 +140,15 @@
 <div class="container">
 
     <header>
-        <h1>House Price Prediction</h1>
+        <h1>Indian House Price Prediction</h1>
         <p class="subtitle">
-            Predict house prices using Machine Learning
+            Predict property prices across major Indian cities using Machine Learning
         </p>
     </header>
 
     <div class="note">
-        <strong>Note:</strong> All fields are optional.
-        Enter the details you know and leave the remaining fields empty.
+        <strong>Note:</strong> Select the property details below.
+        All fields are optional. Empty fields will use the model's median or most common values.
     </div>
 
     <form method="POST">
@@ -165,97 +156,123 @@
         <div class="form-grid">
 
             <div class="field">
-                <label>Area (sq. ft.)</label>
-                <input type="number" name="area" min="1"
-                       placeholder="Enter house area">
+                <label>City</label>
+                <select name="City">
+                    <option value="">Select City</option>
+                    <option>Ahmedabad</option>
+                    <option>Bangalore</option>
+                    <option>Chandigarh</option>
+                    <option>Chennai</option>
+                    <option>Delhi</option>
+                    <option>Hyderabad</option>
+                    <option>Jaipur</option>
+                    <option>Kolkata</option>
+                    <option>Mumbai</option>
+                    <option>Pune</option>
+                </select>
             </div>
 
             <div class="field">
-                <label>Bedrooms</label>
-                <input type="number" name="bedrooms" min="0"
-                       placeholder="Number of bedrooms">
+                <label>Locality Type</label>
+                <select name="Locality_Type">
+                    <option value="">Select Locality Type</option>
+                    <option>Affordable</option>
+                    <option>Mid-Range</option>
+                    <option>Premium</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Property Type</label>
+                <select name="Property_Type">
+                    <option value="">Select Property Type</option>
+                    <option>Apartment</option>
+                    <option>Builder Floor</option>
+                    <option>Independent House</option>
+                    <option>Villa</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>BHK (Bedrooms)</label>
+                <input type="number" name="BHK" min="1" step="1" placeholder="Example: 2">
             </div>
 
             <div class="field">
                 <label>Bathrooms</label>
-                <input type="number" name="bathrooms" min="0"
-                       placeholder="Number of bathrooms">
+                <input type="number" name="Bathrooms" min="1" step="1" placeholder="Example: 2">
             </div>
 
             <div class="field">
-                <label>Stories</label>
-                <input type="number" name="stories" min="0"
-                       placeholder="Number of floors">
+                <label>Super Area (sq. ft.)</label>
+                <input type="number" name="Super_Area_SqFt" min="1" step="any" placeholder="Enter super area">
             </div>
 
             <div class="field">
-                <label>Main Road</label>
-                <select name="mainroad">
-                    <option value="">Select (Optional)</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                </select>
+                <label>Carpet Area (sq. ft.)</label>
+                <input type="number" name="Carpet_Area_SqFt" min="1" step="any" placeholder="Enter carpet area">
             </div>
 
             <div class="field">
-                <label>Guest Room</label>
-                <select name="guestroom">
-                    <option value="">Select (Optional)</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                </select>
+                <label>Floor Number</label>
+                <input type="number" name="Floor_Number" min="0" step="1" placeholder="Example: 2">
             </div>
 
             <div class="field">
-                <label>Basement</label>
-                <select name="basement">
-                    <option value="">Select (Optional)</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                </select>
+                <label>Total Floors</label>
+                <input type="number" name="Total_Floors" min="1" step="1" placeholder="Example: 5">
             </div>
 
             <div class="field">
-                <label>Hot Water Heating</label>
-                <select name="hotwaterheating">
-                    <option value="">Select (Optional)</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                </select>
-            </div>
-
-            <div class="field">
-                <label>Air Conditioning</label>
-                <select name="airconditioning">
-                    <option value="">Select (Optional)</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                </select>
-            </div>
-
-            <div class="field">
-                <label>Parking Spaces</label>
-                <input type="number" name="parking" min="0"
-                       placeholder="Number of parking spaces">
-            </div>
-
-            <div class="field">
-                <label>Preferred Area</label>
-                <select name="prefarea">
-                    <option value="">Select (Optional)</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                </select>
+                <label>Age of Property (Years)</label>
+                <input type="number" name="Age_of_Property" min="0" step="1" placeholder="Example: 5">
             </div>
 
             <div class="field">
                 <label>Furnishing Status</label>
-                <select name="furnishingstatus">
-                    <option value="">Select (Optional)</option>
-                    <option value="furnished">Furnished</option>
-                    <option value="semi-furnished">Semi-Furnished</option>
-                    <option value="unfurnished">Unfurnished</option>
+                <select name="Furnishing_Status">
+                    <option value="">Select Furnishing Status</option>
+                    <option>Furnished</option>
+                    <option>Semi-Furnished</option>
+                    <option>Unfurnished</option>
                 </select>
+            </div>
+
+            <div class="field">
+                <label>Parking Available</label>
+                <select name="Parking">
+                    <option value="">Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Lift Available</label>
+                <select name="Lift_Available">
+                    <option value="">Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Gated Community</label>
+                <select name="Gated_Community">
+                    <option value="">Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Distance to Metro (km)</label>
+                <input type="number" name="Distance_to_Metro_km" min="0" step="any" placeholder="Example: 2.5">
+            </div>
+
+            <div class="field">
+                <label>Distance to City Center (km)</label>
+                <input type="number" name="Distance_to_City_Center_km" min="0" step="any" placeholder="Example: 5">
             </div>
 
         </div>
@@ -271,6 +288,7 @@
     <div class="result">
         <h2>Predicted House Price</h2>
         <div class="price">₹ {{ "{:,.2f}".format(prediction) }}</div>
+        <p>Approximately ₹ {{ "{:,.2f}".format(prediction_lakhs) }} Lakhs</p>
     </div>
     {% endif %}
 
@@ -279,7 +297,8 @@
     {% endif %}
 
     <div class="metrics">
-        Linear Regression Model |
+        Random Forest Model |
+        Mean Absolute Error: ₹ {{ "{:,.2f}".format(mae) }} |
         R² Score: {{ r2 }}
     </div>
 
